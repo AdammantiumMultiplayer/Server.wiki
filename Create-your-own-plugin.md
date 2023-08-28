@@ -1,6 +1,6 @@
 Works for Server Version 0.8.1
 
-## Project requirements
+# Project requirements
 ### Project setup
 - Output type: Class Library
 - .NET Framework 4.7.2
@@ -9,8 +9,8 @@ Works for Server Version 0.8.1
 - [Adammantium Multiplayer Mod](https://github.com/AdammantiumMultiplayer/AMP) (DLL file) 
 - [AMP-Server](https://github.com/AdammantiumMultiplayer/Server/releases) (AMP_Server.exe)
 
-## Available Base Types
-### Plugin Starter Class **(required)**:
+# Available Base Types
+## Plugin Starter Class **(required)**:
 The `AMP_Plugin` Class will handle all Events coming from the server, if you want to use a event just create an override for the Event you want to use.
 A Basic Class will look like this:
 ```FileLogger.cs
@@ -50,8 +50,9 @@ OnCreatureOwnerChanged(CreatureNetworkData creatureData, ClientData oldOwner, Cl
 void OnCreatureDamaged(CreatureNetworkData player, float damage, ClientData damager)
 ```
 
-### Command Handler
-Adds server side console commands to your plugin
+## Command Handler
+Adds server side console commands to your plugin.
+Just create a class with `CommandHandler` as a Base Type and the Plugin-Loader will automatically handle it.
 ```CommandHandler.cs
 internal class MyCoolCommand : CommandHandler {
 
@@ -65,8 +66,8 @@ internal class MyCoolCommand : CommandHandler {
 }
 ```
 
-### Plugin Config
-If you want to make a config file available for your plugin. Its very easy to do, just create a PluginConfig class and the server will handle the rest.
+## Plugin Config
+If you want to make a config file available for your plugin. Its very easy to do, just create a `PluginConfig` class and the server will handle the rest.
 ```PluginConfig.cs
 internal class CookieConfig : PluginConfig {
     public string whatILike = "Cookies";
