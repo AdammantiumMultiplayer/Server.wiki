@@ -6,3 +6,4 @@
 ---------
 Server Wrapper to run Adammantium Multiplayer as a standalone server with basic plugin support.
 ---------
+### [Learn how to create plugins](https://github.com/AdammantiumMultiplayer/Server/wiki/Create-your-own-plugin)
