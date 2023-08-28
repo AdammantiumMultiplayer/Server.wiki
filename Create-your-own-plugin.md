@@ -9,8 +9,8 @@ Works for Server Version 0.8.1
 - [Adammantium Multiplayer Mod](https://github.com/AdammantiumMultiplayer/AMP) (DLL file) 
 - [AMP-Server](https://github.com/AdammantiumMultiplayer/Server/releases) (AMP_Server.exe)
 
-## Required Class
-### Plugin Starter Class:
+## Available Base Types
+### Plugin Starter Class **(required)**:
 The `AMP_Plugin` Class will handle all Events coming from the server, if you want to use a event just create an override for the Event you want to use.
 A Basic Class will look like this:
 ```FileLogger.cs
@@ -48,4 +48,44 @@ OnCreatureDespawned(CreatureNetworkData creatureData, ClientData clientDespawned
 OnCreatureKilled(CreatureNetworkData creatureData, ClientData killer)
 OnCreatureOwnerChanged(CreatureNetworkData creatureData, ClientData oldOwner, ClientData newOwner)
 void OnCreatureDamaged(CreatureNetworkData player, float damage, ClientData damager)
+```
+
+### Command Handler
+Adds server side console commands to your plugin
+```CommandHandler.cs
+internal class MyCoolCommand : CommandHandler {
+
+    public override string[] ALIASES => new string[] { "cookies", "meep" }; // all the words that can trigger the command
+    public override string   HELP    => "I like cookies."; // Hint what the command does
+
+    public override string Process(string[] args) {
+        // Your cool code here
+        return "output";
+    }
+}
+```
+
+### Plugin Config
+If you want to make a config file available for your plugin. Its very easy to do, just create a PluginConfig class and the server will handle the rest.
+```PluginConfig.cs
+internal class CookieConfig : PluginConfig {
+    public string whatILike = "Cookies";
+    public int howManyIWant = 100;
+}
+```
+This will result in a json file inside the mods folder. It will have the name of your mod and look like this:
+```cookieconfig.json
+{
+  "whatILike": "Cookies",
+  "howManyIWant": 100
+}
+```
+The file will automatically be generated when your plugin starts the first time, and will receive your assigned values as the default ones.
+To access your config from the mod, you can use the function `GetConfig` that `AMP_Plugin` contains.
+So just do this in your `OnStart` Method:
+```Config.cs
+private CookieConfig config;
+public override void OnStart() {
+    config = (CookieConfig) GetConfig();
+}
 ```
