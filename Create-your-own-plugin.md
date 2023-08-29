@@ -26,29 +26,17 @@ public class FileLogger : AMP_Plugin {
 ```
 
 #### AMP_Plugin Events:
+#### AMP_Plugin Overrides
+These events get called once your plugin gets loaded or unloaded.
 ```Events.cs
 // Start and Stop of Plugin
 OnStart()
 OnStop()
-
-// Player Events
-OnPlayerJoin(ClientData client)
-OnPlayerQuit(ClientData client)
-OnPlayerKilled(PlayerNetworkData playerKilled, ClientData killer)
-OnPlayerDamaged(ClientData player, float damage, ClientData damager)
-
-// Item Events
-OnItemSpawned(ItemNetworkData itemData, ClientData clientSpawned)
-OnItemDespawned(ItemNetworkData itemData, ClientData clientDespawned)
-OnItemOwnerChanged(ItemNetworkData itemData, ClientData oldOwner, ClientData newOwner)
-
-// Creature Events
-OnCreatureSpawned(CreatureNetworkData creatureData, ClientData clientSpawned)
-OnCreatureDespawned(CreatureNetworkData creatureData, ClientData clientDespawned)
-OnCreatureKilled(CreatureNetworkData creatureData, ClientData killer)
-OnCreatureOwnerChanged(CreatureNetworkData creatureData, ClientData oldOwner, ClientData newOwner)
-void OnCreatureDamaged(CreatureNetworkData player, float damage, ClientData damager)
 ```
+#### ServerEvents
+To get access to all different Events you can use the Events defined in ServerEvents.  
+These are the Events:
+
 
 ## Command Handler
 Adds server side console commands to your plugin.
