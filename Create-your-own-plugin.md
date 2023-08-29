@@ -73,6 +73,13 @@ public override void OnStart() {
     config = (CookieConfig) GetConfig();
 }
 ```
+
+If you made changes to your config in code, for example if you track scores or something, you can just call the save method.
+The save function requires your AMP_Plugin class as a parameter, if you are doing it in the same class as your OnStart, you can just call it like this: (Otherwise just pass a reference to your plugin)
+```ConfigSave.cs
+PluginConfig.Save(this);
+```
+
 # Event Handling
 
 ## AMP_Plugin Events:
