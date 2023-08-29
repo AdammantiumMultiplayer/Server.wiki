@@ -25,18 +25,13 @@ public class FileLogger : AMP_Plugin {
 }
 ```
 
-#### AMP_Plugin Events:
-#### AMP_Plugin Overrides
-These events get called once your plugin gets loaded or unloaded.
+### Available AMP_Plugin Overrides
+These functions get called once your plugin gets loaded or unloaded.
 ```Events.cs
 // Start and Stop of Plugin
 OnStart()
 OnStop()
 ```
-#### ServerEvents
-To get access to all different Events you can use the Events defined in ServerEvents.  
-These are the Events:
-
 
 ## Command Handler
 Adds server side console commands to your plugin.
@@ -78,3 +73,25 @@ public override void OnStart() {
     config = (CookieConfig) GetConfig();
 }
 ```
+# Event Handling
+
+## AMP_Plugin Events:
+### ServerEvents
+To get access to all different Events you can use the Events defined in ServerEvents.  
+These are the Events:
+#### Player Events
+| Event           | Parameters                                           | Description                          |
+|-----------------|------------------------------------------------------|--------------------------------------|
+| onPlayerJoin    | ClientData player                                    | A player connects to the server      |
+| onPlayerQuit    | ClientData player                                    | A Player disconnects from the server |
+| onPlayerKilled  | ClientData killed, ClientData killer                 | A Player got killed                  |
+| onPlayerDamaged | ClientData damaged, float damage, ClientData damager | A Player got damaged                 |
+
+#### Item Events
+| Event              | Parameters                                                     | Description                                |
+|--------------------|----------------------------------------------------------------|--------------------------------------------|
+| onItemSpawned      | ItemNetworkData item, ClientData clientSpawned                 | A Item gets spawned by a player            |
+| onItemDespawned    | ItemNetworkData item, ClientData clientDespawned               | A Item gets despawned by a player          |
+| onItemOwnerChanged | ItemNetworkData item, ClientData oldOwner, ClientData newOwner | A Item changed authority to another player |
+
+#### Creature Events
