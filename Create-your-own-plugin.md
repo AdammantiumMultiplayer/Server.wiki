@@ -95,3 +95,10 @@ These are the Events:
 | onItemOwnerChanged | ItemNetworkData item, ClientData oldOwner, ClientData newOwner | A Item changed authority to another player |
 
 #### Creature Events
+| Event                  | Parameters                                                             | Description                                    |
+|------------------------|------------------------------------------------------------------------|------------------------------------------------|
+| onCreatureSpawned      | CreatureNetworkData creature, ClientData spawner                       | A Creature gets spawned by a player            |
+| onCreatureDespawned    | CreatureNetworkData creature, ClientData spawner                       | A Creature gets despawned by a player          |
+| onCreatureOwnerChanged | CreatureNetworkData creature, ClientData oldOwner, ClientData newOwner | A Creature changed authority to another player |
+| onCreatureKilled       | CreatureNetworkData creature, ClientData killer                        | A Creature gets killed by a Player             |
+| onCreatureDamaged      | CreatureNetworkData creature, float damage, ClientData damager         | A Creature gets damaged by a Player            |
