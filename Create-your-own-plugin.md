@@ -102,3 +102,16 @@ These are the Events:
 | onCreatureOwnerChanged | CreatureNetworkData creature, ClientData oldOwner, ClientData newOwner | A Creature changed authority to another player |
 | onCreatureKilled       | CreatureNetworkData creature, ClientData killer                        | A Creature gets killed by a Player             |
 | onCreatureDamaged      | CreatureNetworkData creature, float damage, ClientData damager         | A Creature gets damaged by a Player            |
+
+#### How to use them
+To use them you just need to subscribe to them. You can do this in the OnStart function of your Plugin.
+```RegisterEvent.cs
+ServerEvents.onPlayerJoin += OnPlayerJoin;
+```
+
+After that just create a OnPlayerJoin function like this and you are good to go:
+```OnPlayerQuit.cs
+public void OnPlayerQuit(ClientData client) {
+    // Do something
+}
+```
